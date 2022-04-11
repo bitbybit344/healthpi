@@ -40,7 +40,7 @@ class Header extends StatelessWidget{
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Center(
-            child: Text("HealthPi", style: TextStyle(color: Colors.white, fontSize: 30, fontFamily: 'Poppins',fontWeight: FontWeight.w700),),
+            child: Text("HealthPi", style: TextStyle(color: Colors.white, fontSize: 30, fontFamily: 'Poppins-Bold',fontWeight: FontWeight.w700),),
           ),
           SizedBox(height: 10,),
         ],
@@ -53,7 +53,7 @@ class InputWrapper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(30),
+      padding: const EdgeInsets.all(20),
       child: Container(
         color: '#F5F5F5'.toColor(),
         child: Column(
@@ -62,30 +62,46 @@ class InputWrapper extends StatelessWidget {
             Container(
               decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(20)
+                  borderRadius: BorderRadius.circular(200)
               ),
               child: InputField("Username"),
             ),
-            SizedBox(height: 40,),
+            SizedBox(height: 13,),
             Container(
               decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(20)
+                  borderRadius: BorderRadius.circular(200)
               ),
               child: InputField("Password"),
             ),
-            SizedBox(height: 40,),
+            SizedBox(height: 31,),
+            Button("Sign In"),
+            SizedBox(height: 55,),
             Text(
-              "Forgot Password ?",
-              style: TextStyle(color: Colors.lightBlue),
+              "Forgot Password?",
+              style: TextStyle(
+                color: '#203F6F'.toColor(),
+                fontSize: 19.2,
+              ),
             ),
-            SizedBox(height: 40,),
-            Button(),
-            SizedBox(height: 40,),
+            SizedBox(height: 7.5,),
+            const Divider(
+              //height: 20,
+              thickness: 0.5,
+              indent: 50,
+              endIndent: 50,
+              color: Colors.grey,
+            ),
+            SizedBox(height: 7.5,),
             Text(
-              "Don't have an account ? Sign Up",
-              style: TextStyle(color: Colors.lightBlue),
+              "Create New Account",
+              style: TextStyle(
+                color: '#203F6F'.toColor(),
+                fontSize: 19.2,
+              ),
             ),
+            SizedBox(height: 55,),
+            Button("Sign Up"),
           ],
         ),
       ),
@@ -94,71 +110,49 @@ class InputWrapper extends StatelessWidget {
 }
 
 class Button extends StatelessWidget{
+  String s = "";
+  Button(String str){
+    s = str;
+  }
   @override
   Widget build(BuildContext context) {
 
-    return Container(
-      height: 50,
-      margin: EdgeInsets.symmetric(horizontal: 50),
-      decoration: BoxDecoration(
-        color: Colors.cyan,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Center(
-        child: Text("Sign In",style: TextStyle(
-            color: Colors.white,
+    return TextButton(
+        child: Text(s, style: TextStyle(
             fontSize: 25,
-            fontWeight: FontWeight.bold
-        ),),
-      ),
+            fontFamily: 'Poppins-Bold')
+        ),
+        style: ButtonStyle(
+            padding: MaterialStateProperty.all<EdgeInsets>(EdgeInsets.symmetric(horizontal: 50,vertical: 15)),
+            foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
+            backgroundColor: MaterialStateProperty.all<Color>('#203F6E'.toColor()),
+            shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                )
+            )
+        ),
+        onPressed: () => null
     );
   }
 }
 
 class InputField extends StatelessWidget{
-  InputField(String s){
+  String s = "";
+  InputField(String str){
+    s = str;
   }
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        Container(
-          padding: EdgeInsets.all(10),
-          /*decoration: BoxDecoration(
-              border: Border(
-                  bottom: BorderSide(color: Colors.grey),
-                  right: BorderSide(color: Colors.grey),
-                  left: BorderSide(color: Colors.grey),
-                  top: BorderSide(color: Colors.grey)
-              )
-          ),*/
-          child: TextField(
-            decoration: InputDecoration(
-                hintText: "Username",
-                hintStyle: TextStyle(color: Colors.grey,fontSize: 20),
-                border: InputBorder.none
-            ),
-          ),
+    return Container(
+      padding: EdgeInsets.fromLTRB(17,10,17,10),
+      child: TextField(
+        decoration: InputDecoration(
+            hintText: s,
+            hintStyle: TextStyle(color: Colors.grey,fontSize: 20,fontFamily: 'Poppins-Regular'),
+            border: InputBorder.none
         ),
-        Container(
-          padding: EdgeInsets.all(10),
-          /*decoration: BoxDecoration(
-              border: Border(
-                  bottom: BorderSide(color: Colors.grey),
-                  right: BorderSide(color: Colors.grey),
-                  left: BorderSide(color: Colors.grey),
-                  top: BorderSide(color: Colors.grey)
-              )
-          ),*/
-          child: TextField(
-            decoration: InputDecoration(
-                hintText: "Password",
-                hintStyle: TextStyle(color: Colors.grey, fontSize: 20),
-                border: InputBorder.none
-            ),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
