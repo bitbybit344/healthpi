@@ -45,7 +45,7 @@ class _SearchResultState extends State<SearchResult> {
                 child: ListView.builder(
                   itemCount: docList.length,
                   itemBuilder: (BuildContext context, int index) {
-                    return doctor_ListTile(index: index);
+                    return DoctorListTile(index: index);
                   },
                 ),
               ),
@@ -54,8 +54,8 @@ class _SearchResultState extends State<SearchResult> {
   }
 }
 
-class doctor_ListTile extends StatelessWidget {
-  doctor_ListTile({
+class DoctorListTile extends StatelessWidget {
+  DoctorListTile({
     Key? key,
     required this.index,
   }) : super(key: key);
