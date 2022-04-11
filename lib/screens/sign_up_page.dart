@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'prescription.dart';
 
 class LoginPage extends StatelessWidget {
   @override
@@ -16,7 +17,7 @@ class LoginPage extends StatelessWidget {
             SizedBox(height: 30,),
             Expanded(child: Container(
               decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: '#F5F5F5'.toColor(),
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(60),
                     topRight: Radius.circular(60),
@@ -55,7 +56,7 @@ class InputWrapper extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(20),
       child: Container(
-        color: '#F5F5F5'.toColor(),
+        //color: '#F5F5F5'.toColor(),
         child: Column(
           children: <Widget>[
             SizedBox(height: 70,),
@@ -75,7 +76,27 @@ class InputWrapper extends StatelessWidget {
               child: InputField("Password"),
             ),
             SizedBox(height: 31,),
-            Button("Sign In"),
+            TextButton(
+              child: Text("Sign In", style: TextStyle(
+                  fontSize: 20,
+                  fontFamily: 'Poppins-Regular')
+              ),
+              style: ButtonStyle(
+                  padding: MaterialStateProperty.all<EdgeInsets>(EdgeInsets.symmetric(horizontal: 40,vertical: 15)),
+                  foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
+                  backgroundColor: MaterialStateProperty.all<Color>('#203F6E'.toColor()),
+                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                      RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30),
+                      )
+                  )
+              ),
+              onPressed: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context){
+                  return prescription();
+                }));
+              },
+            ),
             SizedBox(height: 55,),
             Text(
               "Forgot Password?",
@@ -101,7 +122,23 @@ class InputWrapper extends StatelessWidget {
               ),
             ),
             SizedBox(height: 55,),
-            Button("Sign Up"),
+            TextButton(
+              child: Text("Sign up", style: TextStyle(
+                  fontSize: 20,
+                  fontFamily: 'Poppins-Regular')
+              ),
+              style: ButtonStyle(
+                  padding: MaterialStateProperty.all<EdgeInsets>(EdgeInsets.symmetric(horizontal: 40,vertical: 15)),
+                  foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
+                  backgroundColor: MaterialStateProperty.all<Color>('#203F6E'.toColor()),
+                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                      RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(30),
+                      )
+                  )
+              ),
+              onPressed: ()=>null,
+            ),
           ],
         ),
       ),
@@ -109,7 +146,8 @@ class InputWrapper extends StatelessWidget {
   }
 }
 
-class Button extends StatelessWidget{
+//Button
+/*class Button extends StatelessWidget{
   String s = "";
   Button(String str){
     s = str;
@@ -119,11 +157,11 @@ class Button extends StatelessWidget{
 
     return TextButton(
         child: Text(s, style: TextStyle(
-            fontSize: 25,
-            fontFamily: 'Poppins-Bold')
+            fontSize: 20,
+            fontFamily: 'Poppins-Regular')
         ),
         style: ButtonStyle(
-            padding: MaterialStateProperty.all<EdgeInsets>(EdgeInsets.symmetric(horizontal: 50,vertical: 15)),
+            padding: MaterialStateProperty.all<EdgeInsets>(EdgeInsets.symmetric(horizontal: 40,vertical: 15)),
             foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
             backgroundColor: MaterialStateProperty.all<Color>('#203F6E'.toColor()),
             shape: MaterialStateProperty.all<RoundedRectangleBorder>(
@@ -132,12 +170,16 @@ class Button extends StatelessWidget{
                 )
             )
         ),
-        onPressed: () => null
+        onPressed: () {
+          Navigator.push(context, MaterialPageRoute(builder: (context){
+            return prescription();
+          }));
+        },
     );
   }
-}
+}*/
 
-class InputField extends StatelessWidget{
+  class InputField extends StatelessWidget{
   String s = "";
   InputField(String str){
     s = str;
