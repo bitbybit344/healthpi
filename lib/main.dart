@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:healthpi/screens/home_page.dart';
 import 'package:healthpi/screens/search_doc_res.dart';
 
 void main() {

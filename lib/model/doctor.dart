@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-List<Doctor> eventFromJson(String str) =>
+List<Doctor> DocFromJson(String str) =>
     List<Doctor>.from(json.decode(str).map((x) => Doctor.fromJson(x)));
 
-String eventToJson(List<Doctor> data) =>
+String DocToJson(List<Doctor> data) =>
     json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 class Doctor {

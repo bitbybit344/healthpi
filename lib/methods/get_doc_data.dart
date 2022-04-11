@@ -1,20 +1,19 @@
-import 'dart:convert';
+
+import 'package:healthpi/screens/search_doc_res.dart';
 
 import '../data_sample/doc_list.dart';
 import '../model/doctor.dart';
 
-List<Doctor> docList = [];
-final List data = doc_list;
+List<Doctor> dataList = [];
+final List data = doc_mock_data;
 
-List<Doctor> getDocData() {
-  // var responseData;
+getDocData() {
   // final data = jsonDecode(responseData.body);
 
-  print(doc_list);
+  // print(data);
   for (Map<String, dynamic> i in data) {
-    docList.add(Doctor.fromJson(i));
+    dataList.add(Doctor.fromJson(i));
   }
-  // isloading = false;
-  print(docList);
-  return docList;
+  IsLoading = false;
+  return dataList;
 }
