@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:healthpi/theme.dart';
+import 'package:healthpi/widgets/category_tile.dart';
+import 'package:healthpi/widgets/medication_card.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);
@@ -57,55 +59,49 @@ class _HomePageState extends State<HomePage> {
                 icon: const Icon(Icons.fitness_center,
                     color: Colors.white, size: 40),
                 label: 'Fitness',
+                goto: HomePage(),
               ),
               const Category_widget(
                 icon: const Icon(Icons.fastfood_sharp,
                     color: Colors.white, size: 40),
                 label: 'Diet',
+                goto: HomePage(),
               ),
               const Category_widget(
                 icon: const Icon(Icons.qr_code_scanner_outlined,
                     color: Colors.white, size: 40),
                 label: 'Scanner',
+                goto: HomePage(),
               )
             ],
-          )
-        ],
-      ),
-    );
-  }
-}
-
-class Category_widget extends StatelessWidget {
-  const Category_widget({
-    Key? key,
-    required this.icon,
-    required this.label,
-  }) : super(key: key);
-  final Icon icon;
-  final String label;
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.all(8),
-      child: Column(
-        children: [
-          Container(
-            width: 70,
-            height: 70,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(50),
-              color: secondaryColor,
-            ),
-            child: icon,
           ),
           Padding(
-            padding: const EdgeInsets.all(6.0),
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 14,
-              ),
+            padding: const EdgeInsets.all(10.0),
+            child: Column(
+              children: [
+                const Text(
+                  "Current Medication",
+                  style: TextStyle(
+                    color: textColor,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Column(
+                  children: [
+                    MedicationCard(
+                      drugName: 'Paracetamol',
+                      dosage: '2 Dos',
+                      freq: '1-Morning, 1-Evening',
+                    ),
+                    MedicationCard(
+                      drugName: 'Vicodin',
+                      dosage: '2 Dos',
+                      freq: '1-Morning, 1-Evening',
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
         ],
