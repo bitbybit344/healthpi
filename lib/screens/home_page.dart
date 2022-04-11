@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:healthpi/theme.dart';
 import 'package:healthpi/widgets/category_tile.dart';
 import 'package:healthpi/widgets/medication_card.dart';
@@ -12,6 +13,15 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final searchController = TextEditingController();
+  // botton Nav Bar ---------------------
+  int _selectedIndex = 0;
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  //-----------------------------
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -105,6 +115,27 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
         ],
+      ),
+
+      // botton Nav Bar
+      bottomNavigationBar: BottomNavigationBar(
+        items: const <BottomNavigationBarItem>[
+          BottomNavigationBarItem(
+            icon: FaIcon(FontAwesomeIcons.ticket),
+            label: 'Prescription',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'School',
+          ),
+        ],
+        currentIndex: _selectedIndex,
+        selectedItemColor: secondaryColor,
+        onTap: _onItemTapped,
       ),
     );
   }
