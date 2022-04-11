@@ -66,25 +66,16 @@ class doctor_ListTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(2),
       margin: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        border: Border.all(
-          color: Colors.grey,
-          width: 1,
-        ),
-        borderRadius: BorderRadius.circular(10),
-        color: Color.fromARGB(255, 211, 208, 208),
-      ),
-      // color: Color.fromARGB(255, 211, 208, 208),
       child: ListTile(
         title: Text(
           docList[index].name,
-          style: const TextStyle(fontSize: 20),
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         subtitle: Text(
-          docList[index].qualification,
+          docList[index].department,
           style: const TextStyle(fontSize: 15),
         ),
-        leading: CircleAvatar(
+        trailing: CircleAvatar(
           backgroundImage: NetworkImage(
             docList[index].image,
           ),

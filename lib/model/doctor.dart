@@ -14,6 +14,7 @@ class Doctor {
   String email;
   String contact;
   String image;
+  String department;
 
   Doctor({
     required this.id,
@@ -23,6 +24,7 @@ class Doctor {
     required this.email,
     required this.contact,
     required this.image,
+    required this.department,
   });
 
   factory Doctor.fromJson(Map<String, dynamic> json) => Doctor(
@@ -33,6 +35,7 @@ class Doctor {
         email: json["email"],
         contact: json["contact"],
         image: json["image"],
+        department: json["department"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -43,5 +46,6 @@ class Doctor {
         "email": email,
         "contact": contact,
         "image": image,
+        "department": department,
       };
 }
