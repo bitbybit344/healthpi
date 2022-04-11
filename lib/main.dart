@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:healthpi/screens/home_page.dart';
+import 'package:healthpi/screens/profile_page.dart';
 import 'package:healthpi/screens/search_doc_res.dart';
 
 void main() {
@@ -19,7 +20,7 @@ class MyApp extends StatelessWidget {
 
         primarySwatch: Colors.blue,
       ),
-      home: HomePage(),
+      home: ProfilePage(),
     );
   }
 }
