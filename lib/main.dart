@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:healthpi/components/qr_code_scanner.dart';
 
 void main() {
   runApp(const MyApp());
@@ -17,7 +18,7 @@ class MyApp extends StatelessWidget {
 
         primarySwatch: Colors.blue,
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: QRViewExample(),
     );
   }
 }

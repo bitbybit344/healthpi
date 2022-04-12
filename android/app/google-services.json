@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "385283584612",
+    "project_id": "healthpi-caf4c",
+    "storage_bucket": "healthpi-caf4c.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:385283584612:android:58754a3c8c120a56dc2571",
+        "android_client_info": {
+          "package_name": "com.example.healthpi"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "385283584612-5a9md6n5doa9b722p983lv8f66th679i.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB7EtPLlt12nixEMOHKUOh5Alln7Ti4HXQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "385283584612-5a9md6n5doa9b722p983lv8f66th679i.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
