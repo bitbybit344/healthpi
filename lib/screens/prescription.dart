@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:healthpi/screens/cam.dart';
 // import 'package:health/main.dart';
 import 'package:healthpi/screens/sign_up_page.dart';
 // import 'LoginPage.dart';
@@ -132,8 +133,7 @@ class PRESICRIPTION extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.fromLTRB(17, 7, 17, 150),
               decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(45)),
+                  color: Colors.white, borderRadius: BorderRadius.circular(45)),
               child: TextField(
                 decoration: InputDecoration(
                     hintText: "Description",
@@ -148,13 +148,11 @@ class PRESICRIPTION extends StatelessWidget {
           SizedBox(height: 40),
           TextButton(
             child: Text("Add Prescription",
-                style:
-                    TextStyle(fontSize: 20, fontFamily: 'Poppins-Regular')),
+                style: TextStyle(fontSize: 20, fontFamily: 'Poppins-Regular')),
             style: ButtonStyle(
                 padding: MaterialStateProperty.all<EdgeInsets>(
                     EdgeInsets.symmetric(horizontal: 40, vertical: 15)),
-                foregroundColor:
-                    MaterialStateProperty.all<Color>(Colors.white),
+                foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
                 backgroundColor:
                     MaterialStateProperty.all<Color>('#203F6E'.toColor()),
                 shape: MaterialStateProperty.all<RoundedRectangleBorder>(
@@ -162,6 +160,33 @@ class PRESICRIPTION extends StatelessWidget {
                   borderRadius: BorderRadius.circular(30),
                 ))),
             onPressed: () => null,
+          ),
+          Padding(
+            padding: const EdgeInsets.all(10.0),
+            child: TextButton(
+              child: Text("Scan Prescription",
+                  style:
+                      TextStyle(fontSize: 20, fontFamily: 'Poppins-Regular')),
+              style: ButtonStyle(
+                  padding: MaterialStateProperty.all<EdgeInsets>(
+                      EdgeInsets.symmetric(horizontal: 40, vertical: 15)),
+                  foregroundColor:
+                      MaterialStateProperty.all<Color>(Colors.white),
+                  backgroundColor:
+                      MaterialStateProperty.all<Color>('#203F6E'.toColor()),
+                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                      RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ))),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => CameraExampleHome(),
+                  ),
+                );
+              },
+            ),
           ),
         ],
       ),
