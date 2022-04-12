@@ -45,96 +45,7 @@ class _prescriptionState extends State<prescription> {
         ),
         centerTitle: true,
       ),
-      body: ColoredBox(
-        color: '#F4F4F4'.toColor(),
-        child: Column(
-          //crossAxisAlignment: CrossAxisAlignment.center,
-          //mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            SizedBox(
-              height: 40,
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 25),
-              child: Container(
-                padding: EdgeInsets.fromLTRB(17, 7, 17, 7),
-                decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(200)),
-                child: TextField(
-                  decoration: InputDecoration(
-                      hintText: "Medicine Name",
-                      hintStyle: TextStyle(
-                          color: Colors.grey,
-                          fontSize: 17,
-                          fontFamily: 'Poppins-Regular'),
-                      border: InputBorder.none),
-                ),
-              ),
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 25),
-              child: Container(
-                padding: EdgeInsets.fromLTRB(17, 7, 17, 7),
-                decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(200)),
-                child: TextField(
-                  decoration: InputDecoration(
-                      hintText: "Dosage",
-                      hintStyle: TextStyle(
-                          color: Colors.grey,
-                          fontSize: 17,
-                          fontFamily: 'Poppins-Regular'),
-                      border: InputBorder.none),
-                ),
-              ),
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 25),
-              child: Container(
-                padding: EdgeInsets.fromLTRB(17, 7, 17, 150),
-                decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(45)),
-                child: TextField(
-                  decoration: InputDecoration(
-                      hintText: "Description",
-                      hintStyle: TextStyle(
-                          color: Colors.grey,
-                          fontSize: 17,
-                          fontFamily: 'Poppins-Regular'),
-                      border: InputBorder.none),
-                ),
-              ),
-            ),
-            SizedBox(height: 40),
-            TextButton(
-              child: Text("Add Prescription",
-                  style:
-                      TextStyle(fontSize: 20, fontFamily: 'Poppins-Regular')),
-              style: ButtonStyle(
-                  padding: MaterialStateProperty.all<EdgeInsets>(
-                      EdgeInsets.symmetric(horizontal: 40, vertical: 15)),
-                  foregroundColor:
-                      MaterialStateProperty.all<Color>(Colors.white),
-                  backgroundColor:
-                      MaterialStateProperty.all<Color>('#203F6E'.toColor()),
-                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                      RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30),
-                  ))),
-              onPressed: () => null,
-            ),
-          ],
-        ),
-      ),
+      body: PRESICRIPTION(),
       bottomNavigationBar: BottomNavigationBar(
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
@@ -153,6 +64,106 @@ class _prescriptionState extends State<prescription> {
         currentIndex: _selectedIndex,
         selectedItemColor: Colors.orange,
         onTap: _onItemTapped,
+      ),
+    );
+  }
+}
+
+class PRESICRIPTION extends StatelessWidget {
+  const PRESICRIPTION({
+    Key? key,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ColoredBox(
+      color: '#F4F4F4'.toColor(),
+      child: Column(
+        //crossAxisAlignment: CrossAxisAlignment.center,
+        //mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          SizedBox(
+            height: 40,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 25),
+            child: Container(
+              padding: EdgeInsets.fromLTRB(17, 7, 17, 7),
+              decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(200)),
+              child: TextField(
+                decoration: InputDecoration(
+                    hintText: "Medicine Name",
+                    hintStyle: TextStyle(
+                        color: Colors.grey,
+                        fontSize: 17,
+                        fontFamily: 'Poppins-Regular'),
+                    border: InputBorder.none),
+              ),
+            ),
+          ),
+          SizedBox(
+            height: 20,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 25),
+            child: Container(
+              padding: EdgeInsets.fromLTRB(17, 7, 17, 7),
+              decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(200)),
+              child: TextField(
+                decoration: InputDecoration(
+                    hintText: "Dosage",
+                    hintStyle: TextStyle(
+                        color: Colors.grey,
+                        fontSize: 17,
+                        fontFamily: 'Poppins-Regular'),
+                    border: InputBorder.none),
+              ),
+            ),
+          ),
+          SizedBox(
+            height: 20,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 25),
+            child: Container(
+              padding: EdgeInsets.fromLTRB(17, 7, 17, 150),
+              decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(45)),
+              child: TextField(
+                decoration: InputDecoration(
+                    hintText: "Description",
+                    hintStyle: TextStyle(
+                        color: Colors.grey,
+                        fontSize: 17,
+                        fontFamily: 'Poppins-Regular'),
+                    border: InputBorder.none),
+              ),
+            ),
+          ),
+          SizedBox(height: 40),
+          TextButton(
+            child: Text("Add Prescription",
+                style:
+                    TextStyle(fontSize: 20, fontFamily: 'Poppins-Regular')),
+            style: ButtonStyle(
+                padding: MaterialStateProperty.all<EdgeInsets>(
+                    EdgeInsets.symmetric(horizontal: 40, vertical: 15)),
+                foregroundColor:
+                    MaterialStateProperty.all<Color>(Colors.white),
+                backgroundColor:
+                    MaterialStateProperty.all<Color>('#203F6E'.toColor()),
+                shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                    RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(30),
+                ))),
+            onPressed: () => null,
+          ),
+        ],
       ),
     );
   }

@@ -56,63 +56,7 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
         ],
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          const Center(
-            child: CircleAvatar(
-              radius: 80,
-              backgroundImage: NetworkImage(
-                  "https://image.shutterstock.com/image-vector/default-avatar-profile-icon-social-260nw-1677509740.jpg"),
-            ),
-          ),
-          const Padding(
-            padding: EdgeInsets.all(3.0),
-            child: Text(
-              "GOKUL S NATH",
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-          const Padding(
-            padding: EdgeInsets.all(3.0),
-            child: Text(
-              "A678555@hpi",
-              style: TextStyle(
-                fontSize: 18,
-                // fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(12.0),
-            child: Card(
-              child: Column(
-                children: [
-                  UserDetailsTile(
-                    Item: 'Gender',
-                    value: 'Male',
-                  ),
-                  UserDetailsTile(
-                    Item: 'Email id',
-                    value: 'gokullsnath@gmail.com',
-                  ),
-                  UserDetailsTile(
-                    Item: 'Contact id',
-                    value: '9953554616',
-                  ),
-                  UserDetailsTile(
-                    Item: 'Blood Type',
-                    value: 'A+',
-                  ),
-                ],
-              ),
-            ),
-          )
-        ],
-      ),
+      body: PROFILEPAGE(),
       bottomNavigationBar: BottomNavigationBar(
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
@@ -132,6 +76,73 @@ class _ProfilePageState extends State<ProfilePage> {
         selectedItemColor: secondaryColor,
         onTap: _onItemTapped,
       ),
+    );
+  }
+}
+
+class PROFILEPAGE extends StatelessWidget {
+  const PROFILEPAGE({
+    Key? key,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        const Center(
+          child: CircleAvatar(
+            radius: 80,
+            backgroundImage: NetworkImage(
+                "https://image.shutterstock.com/image-vector/default-avatar-profile-icon-social-260nw-1677509740.jpg"),
+          ),
+        ),
+        const Padding(
+          padding: EdgeInsets.all(3.0),
+          child: Text(
+            "GOKUL S NATH",
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+        const Padding(
+          padding: EdgeInsets.all(3.0),
+          child: Text(
+            "A678555@hpi",
+            style: TextStyle(
+              fontSize: 18,
+              // fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(12.0),
+          child: Card(
+            child: Column(
+              children: [
+                UserDetailsTile(
+                  Item: 'Gender',
+                  value: 'Male',
+                ),
+                UserDetailsTile(
+                  Item: 'Email id',
+                  value: 'gokullsnath@gmail.com',
+                ),
+                UserDetailsTile(
+                  Item: 'Contact id',
+                  value: '9953554616',
+                ),
+                UserDetailsTile(
+                  Item: 'Blood Type',
+                  value: 'A+',
+                ),
+              ],
+            ),
+          ),
+        )
+      ],
     );
   }
 }
