@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:healthpi/components/qr_code_scanner.dart';
 import 'package:healthpi/theme.dart';
 import 'package:healthpi/widgets/category_tile.dart';
 import 'package:healthpi/widgets/medication_card.dart';
@@ -81,7 +82,7 @@ class _HomePageState extends State<HomePage> {
                 icon: const Icon(Icons.qr_code_scanner_outlined,
                     color: Colors.white, size: 40),
                 label: 'Scanner',
-                goto: HomePage(),
+                goto: QRViewExample(),
               )
             ],
           ),
