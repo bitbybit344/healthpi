@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:health/main.dart';
-import 'LoginPage.dart';
+// import 'package:health/main.dart';
+import 'package:healthpi/screens/sign_up_page.dart';
+// import 'LoginPage.dart';
 
 class prescription extends StatefulWidget {
   const prescription({Key? key}) : super(key: key);
@@ -34,7 +35,14 @@ class _prescriptionState extends State<prescription> {
             Navigator.pop(context);
           },
         ),
-        title: Text("PRESCRIPTION",style: TextStyle(fontSize: 25,color: '#30475E'.toColor(),fontWeight: FontWeight.bold,fontFamily: 'Poppins-Bold'),),
+        title: Text(
+          "PRESCRIPTION",
+          style: TextStyle(
+              fontSize: 25,
+              color: '#30475E'.toColor(),
+              fontWeight: FontWeight.bold,
+              fontFamily: 'Poppins-Bold'),
+        ),
         centerTitle: true,
       ),
       body: ColoredBox(
@@ -43,77 +51,86 @@ class _prescriptionState extends State<prescription> {
           //crossAxisAlignment: CrossAxisAlignment.center,
           //mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            SizedBox(height: 40,),
+            SizedBox(
+              height: 40,
+            ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 25),
               child: Container(
-                padding: EdgeInsets.fromLTRB(17,7,17,7),
+                padding: EdgeInsets.fromLTRB(17, 7, 17, 7),
                 decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(200)
-                ),
+                    borderRadius: BorderRadius.circular(200)),
                 child: TextField(
                   decoration: InputDecoration(
                       hintText: "Medicine Name",
-                      hintStyle: TextStyle(color: Colors.grey,fontSize: 17,fontFamily: 'Poppins-Regular'),
-                      border: InputBorder.none
-                  ),
+                      hintStyle: TextStyle(
+                          color: Colors.grey,
+                          fontSize: 17,
+                          fontFamily: 'Poppins-Regular'),
+                      border: InputBorder.none),
                 ),
               ),
             ),
-            SizedBox(height: 20,),
+            SizedBox(
+              height: 20,
+            ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 25),
               child: Container(
-                padding: EdgeInsets.fromLTRB(17,7,17,7),
+                padding: EdgeInsets.fromLTRB(17, 7, 17, 7),
                 decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(200)
-                ),
+                    borderRadius: BorderRadius.circular(200)),
                 child: TextField(
                   decoration: InputDecoration(
                       hintText: "Dosage",
-                      hintStyle: TextStyle(color: Colors.grey,fontSize: 17,fontFamily: 'Poppins-Regular'),
-                      border: InputBorder.none
-                  ),
+                      hintStyle: TextStyle(
+                          color: Colors.grey,
+                          fontSize: 17,
+                          fontFamily: 'Poppins-Regular'),
+                      border: InputBorder.none),
                 ),
               ),
             ),
-            SizedBox(height: 20,),
+            SizedBox(
+              height: 20,
+            ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 25),
               child: Container(
-                padding: EdgeInsets.fromLTRB(17,7,17,150),
+                padding: EdgeInsets.fromLTRB(17, 7, 17, 150),
                 decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(45)
-                ),
+                    borderRadius: BorderRadius.circular(45)),
                 child: TextField(
                   decoration: InputDecoration(
                       hintText: "Description",
-                      hintStyle: TextStyle(color: Colors.grey,fontSize: 17,fontFamily: 'Poppins-Regular'),
-                      border: InputBorder.none
-                  ),
+                      hintStyle: TextStyle(
+                          color: Colors.grey,
+                          fontSize: 17,
+                          fontFamily: 'Poppins-Regular'),
+                      border: InputBorder.none),
                 ),
               ),
             ),
             SizedBox(height: 40),
             TextButton(
-              child: Text("Add Prescription", style: TextStyle(
-                  fontSize: 20,
-                  fontFamily: 'Poppins-Regular')
-              ),
+              child: Text("Add Prescription",
+                  style:
+                      TextStyle(fontSize: 20, fontFamily: 'Poppins-Regular')),
               style: ButtonStyle(
-                  padding: MaterialStateProperty.all<EdgeInsets>(EdgeInsets.symmetric(horizontal: 40,vertical: 15)),
-                  foregroundColor: MaterialStateProperty.all<Color>(Colors.white),
-                  backgroundColor: MaterialStateProperty.all<Color>('#203F6E'.toColor()),
+                  padding: MaterialStateProperty.all<EdgeInsets>(
+                      EdgeInsets.symmetric(horizontal: 40, vertical: 15)),
+                  foregroundColor:
+                      MaterialStateProperty.all<Color>(Colors.white),
+                  backgroundColor:
+                      MaterialStateProperty.all<Color>('#203F6E'.toColor()),
                   shape: MaterialStateProperty.all<RoundedRectangleBorder>(
                       RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
-                      )
-                  )
-              ),
-              onPressed: ()=>null,
+                    borderRadius: BorderRadius.circular(30),
+                  ))),
+              onPressed: () => null,
             ),
           ],
         ),
@@ -130,7 +147,7 @@ class _prescriptionState extends State<prescription> {
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),
-            label: 'School',
+            label: 'Profile',
           ),
         ],
         currentIndex: _selectedIndex,
